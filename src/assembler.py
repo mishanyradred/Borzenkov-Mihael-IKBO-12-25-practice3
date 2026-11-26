@@ -20,7 +20,8 @@ def parse_instruction(record):
         raise ValueError(f"{name} expects {len(widths)} operands")
     for field, value, width in zip("BCD", operands, widths):
         if type(value) is not int or not 0 <= value < (1 << width):
-            raise ValueError(f"field {field} must be an unsigned {width}-bit int")
+            message = f"field {field} must be an unsigned {width}-bit int"
+            raise ValueError(message)
     return Instruction(name, tuple(operands))
 
 
