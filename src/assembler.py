@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
+from .codec import encode_instruction
 from .isa import Instruction, LAYOUTS
 
 
@@ -47,17 +48,20 @@ def parse_options():
 
 
 def main():
-    """Read the source and optionally print intermediate fields."""
+    """Assemble a file and optionally print each instruction's bytes."""
     options = parse_options()
     try:
         program = parse_program(options.source.read_text(encoding="utf-8"))
+        encoded = [encode_instruction(item) for item in program]
+        options.output.parent.mkdir(parents=True, exist_ok=True)
+        options.output.write_bytes(b"".join(encoded))
     except (OSError, ValueError) as error:
         raise SystemExit(f"error: {error}") from error
+    print(f"Assembled instructions: {len(program)}")
     if options.test:
-        for instruction in program:
-            values = (instruction.layout.opcode, *instruction.operands)
-            print(", ".join(f"{field}={value}"
-                            for field, value in zip("ABCD", values)))
+        for chunk in encoded:
+            print(", ".join(f"0x{byte:02X}" for byte in chunk))
+
 
 
 if __name__ == "__main__":
