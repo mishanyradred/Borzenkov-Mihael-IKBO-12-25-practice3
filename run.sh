@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+
+case "${1:-}" in
+  assemble)
+    shift
+    exec python3 -m src.assembler "$@"
+    ;;
+  test)
+    shift
+    exec python3 -m unittest discover -s tests "$@"
+    ;;
+  *)
+    echo 'Usage: ./run.sh {assemble|test} [arguments]' >&2
+    exit 2
+    ;;
+esac
