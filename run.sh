@@ -7,12 +7,16 @@ case "${1:-}" in
     shift
     exec python3 -m src.assembler "$@"
     ;;
+  interpret)
+    shift
+    exec python3 -m src.interpreter "$@"
+    ;;
   test)
     shift
     exec python3 -m unittest discover -s tests "$@"
     ;;
   *)
-    echo 'Usage: ./run.sh {assemble|test} [arguments]' >&2
+    echo 'Usage: ./run.sh {assemble|interpret|test} [arguments]' >&2
     exit 2
     ;;
 esac
