@@ -34,6 +34,11 @@ class InterpreterTests(unittest.TestCase):
             [("20", "11"), ("21", "22"), ("22", "33")],
         )
 
+    def test_minimum(self):
+        memory = run_example("minimum")
+        self.assertEqual(memory[10:12], [45, 12])
+        self.assertEqual(memory[20:23], [12, 12, 45])
+
     def test_bad_binary(self):
         cases = [
             (b"\xff", "unknown opcode"),

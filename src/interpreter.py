@@ -10,15 +10,16 @@ from .isa import MEMORY_SIZE
 
 def execute(instruction, memory):
     """Apply the instruction to data memory."""
-    field_b, field_c, *_ = instruction.operands
+    field_b, field_c, *other_fields = instruction.operands
     if instruction.name == "load":
         memory[field_b] = field_c
     elif instruction.name == "read":
         memory[field_c] = memory[field_b]
     elif instruction.name == "write":
         memory[field_b] = memory[field_c]
-    else:
-        raise ValueError(f"instruction not implemented: {instruction.name}")
+    elif instruction.name == "min":
+        (field_d,) = other_fields
+        memory[field_c] = min(memory[field_b], memory[field_d])
 
 
 def run_program(code):

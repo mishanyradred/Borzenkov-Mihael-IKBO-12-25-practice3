@@ -62,3 +62,12 @@ cat output/copy.xml
 Пример использует `read` и `write` для копирования значений
 из ячеек 10–12 в 20–22. Дамп содержит значения 11, 22 и 33
 в элементах `<cell address="…">…</cell>`.
+
+Пример `minimum.json` вычисляет минимум для пар (45, 12), (12, 45)
+и (45, 45). В ячейки 20–22 записываются 12, 12 и 45.
+
+```sh
+./run.sh assemble examples/minimum.json output/minimum.bin
+./run.sh interpret output/minimum.bin output/minimum.xml 20 22
+cat output/minimum.xml
+```
